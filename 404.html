@@ -49,6 +49,19 @@
   .wa { display:block; text-align:center; text-decoration:none; margin-top:14px; padding:14px; border-radius:14px; background:#1fa855; color:#fff; font-weight:800; font-size:16px; }
   .spin { display:inline-block; width:16px; height:16px; border:2.5px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:8px; }
   @keyframes sp { to { transform:rotate(360deg); } }
+  .pbtns { display:flex; gap:8px; flex:1; flex-wrap:wrap; }
+  .pbtn { flex:1; min-width:120px; border:1.5px solid var(--line); background:#f6f8fb; color:var(--navy2); border-radius:12px; padding:10px 8px; font-size:14.5px; font-weight:700; cursor:pointer; }
+  .crop { position:fixed; inset:0; background:#0b1522; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; color:#fff; animation:in .25s ease both; }
+  .crop h4 { margin:0 0 4px; font-size:18px; }
+  .crop p { margin:0 0 14px; font-size:13px; color:#b8c7d9; text-align:center; }
+  .view { position:relative; overflow:hidden; border-radius:18px; touch-action:none; background:#000; }
+  .view canvas { display:block; width:100%; height:100%; }
+  .ring { position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 2000px rgba(0,0,0,.55); border:2px solid rgba(242,181,68,.9); pointer-events:none; }
+  .zoom { width:100%; max-width:360px; margin:18px 0 6px; display:flex; align-items:center; gap:10px; font-size:20px; }
+  .zoom input { flex:1; padding:0; border:0; accent-color:var(--gold); }
+  .cbar { width:100%; max-width:360px; display:flex; gap:10px; margin-top:12px; }
+  .cbar button { flex:1; border:0; border-radius:12px; padding:14px; font-size:16px; font-weight:800; cursor:pointer; }
+  .cbar .no { background:#26364a; color:#fff; } .cbar .rot { background:#26364a; color:#fff; flex:0 0 56px; } .cbar .yes { background:var(--gold); color:#1b2440; }
 </style>
 </head>
 <body>
@@ -96,11 +109,22 @@
   </div>
 </main>
 
+<div class="crop hide" id="crop">
+  <h4>फ़ोटो सेट करें</h4>
+  <p>उँगली से खिसकाएँ, दो उँगली या नीचे की पट्टी से छोटा-बड़ा करें। चेहरा गोले के बीच में रखें।</p>
+  <div class="view" id="cropView"><canvas id="cropCv"></canvas><div class="ring"></div></div>
+  <div class="zoom">➖<input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">➕</div>
+  <div class="cbar"><button type="button" class="no" id="cropNo">रद्द करें</button><button type="button" class="rot" id="cropRot" aria-label="घुमाएँ">⟳</button><button type="button" class="yes" id="cropYes">ठीक है ✓</button></div>
+</div>
+
 <template id="kidTpl">
   <div class="kid">
     <h3><span class="t">बच्चा 1</span><button type="button" class="x hide">हटाएँ</button></h3>
-    <div class="photo"><div class="pic">📷</div><span>फ़ोटो लें या चुनें</span></div>
-    <input type="file" accept="image/*" class="file hide">
+    <div class="photo"><div class="pic">📷</div>
+      <div class="pbtns"><button type="button" class="pbtn cam">📷 फ़ोटो खींचें</button><button type="button" class="pbtn gal">🖼️ गैलरी से</button></div>
+    </div>
+    <input type="file" accept="image/*" capture="user" class="fileCam hide">
+    <input type="file" accept="image/*" class="fileGal hide">
     <div class="hint pHint"></div>
     <label>बच्चे का नाम</label><input class="name" maxlength="40" placeholder="जैसे: अमन कुमार">
     <label>पिता का नाम</label><input class="father" maxlength="40" placeholder="जैसे: रमेश प्रसाद">
@@ -160,24 +184,83 @@
     }
   }
 
-  function shrink(file) {
+  // ---- फ़ोटो काटना (crop): खिसकाओ, छोटा-बड़ा करो, घुमाओ; 480x480 JPEG
+  var C = { src: null, s: 1, min: 1, x: 0, y: 0, V: 300, done: null, ptrs: {}, last: null };
+  function loadSrc(file) {
     return new Promise(function (ok, bad) {
       var img = new Image(); var url = URL.createObjectURL(file);
       img.onload = function () {
-        var s = Math.min(img.naturalWidth, img.naturalHeight);
-        var sx = (img.naturalWidth - s) / 2, sy = (img.naturalHeight - s) / 2;
-        var N = Math.min(480, s);
-        var c = document.createElement('canvas'); c.width = N; c.height = N;
-        c.getContext('2d').drawImage(img, sx, sy, s, s, 0, 0, N, N);
-        URL.revokeObjectURL(url);
-        var q = 0.82, d = c.toDataURL('image/jpeg', q);
-        while (d.length > 380000 && q > 0.45) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
-        ok(d);
+        var w = img.naturalWidth, h = img.naturalHeight, M = 1600, f = Math.min(1, M / Math.max(w, h));
+        var c = document.createElement('canvas'); c.width = Math.round(w * f); c.height = Math.round(h * f);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url); ok(c);
       };
       img.onerror = function () { URL.revokeObjectURL(url); bad(); };
       img.src = url;
     });
   }
+  function fit() {
+    var w = C.src.width, h = C.src.height;
+    C.min = C.V / Math.min(w, h);
+    if (C.s < C.min) C.s = C.min;
+    if (C.s > C.min * 4) C.s = C.min * 4;
+    var mx = Math.max(0, (w * C.s - C.V) / 2), my = Math.max(0, (h * C.s - C.V) / 2);
+    C.x = Math.max(-mx, Math.min(mx, C.x)); C.y = Math.max(-my, Math.min(my, C.y));
+    $('cropZoom').value = (C.s / C.min).toFixed(2);
+  }
+  function drawCrop() {
+    var cv = $('cropCv'), d = window.devicePixelRatio || 1, ctx = cv.getContext('2d');
+    ctx.setTransform(d, 0, 0, d, 0, 0); ctx.clearRect(0, 0, C.V, C.V);
+    var w = C.src.width * C.s, h = C.src.height * C.s;
+    ctx.drawImage(C.src, C.V / 2 + C.x - w / 2, C.V / 2 + C.y - h / 2, w, h);
+  }
+  function openCrop(file, done) {
+    loadSrc(file).then(function (src) {
+      C.src = src; C.done = done; C.x = 0; C.y = 0; C.s = 0; C.ptrs = {};
+      C.V = Math.min(window.innerWidth - 32, 360);
+      var view = $('cropView'), cv = $('cropCv'), d = window.devicePixelRatio || 1;
+      view.style.width = C.V + 'px'; view.style.height = C.V + 'px';
+      cv.width = Math.round(C.V * d); cv.height = Math.round(C.V * d);
+      fit(); $('crop').classList.remove('hide'); document.body.style.overflow = 'hidden'; drawCrop();
+    }).catch(function () { done(null); });
+  }
+  function closeCrop() { $('crop').classList.add('hide'); document.body.style.overflow = ''; C.src = null; }
+  (function () {
+    var view = $('cropView');
+    function pts() { return Object.keys(C.ptrs).map(function (k) { return C.ptrs[k]; }); }
+    view.addEventListener('pointerdown', function (e) { view.setPointerCapture(e.pointerId); C.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY }; C.last = null; });
+    view.addEventListener('pointermove', function (e) {
+      if (!C.src || !C.ptrs[e.pointerId]) return;
+      var p = C.ptrs[e.pointerId], dx = e.clientX - p.x, dy = e.clientY - p.y;
+      var list = pts();
+      if (list.length >= 2) {
+        p.x = e.clientX; p.y = e.clientY; list = pts();
+        var dist = Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y);
+        if (C.last) C.s *= dist / C.last;
+        C.last = dist;
+      } else { C.x += dx; C.y += dy; p.x = e.clientX; p.y = e.clientY; }
+      fit(); drawCrop();
+    });
+    function up(e) { delete C.ptrs[e.pointerId]; C.last = null; }
+    view.addEventListener('pointerup', up); view.addEventListener('pointercancel', up);
+    $('cropZoom').addEventListener('input', function () { if (!C.src) return; C.s = C.min * parseFloat(this.value); fit(); drawCrop(); });
+    $('cropRot').addEventListener('click', function () {
+      if (!C.src) return;
+      var o = C.src, c = document.createElement('canvas'); c.width = o.height; c.height = o.width;
+      var g = c.getContext('2d'); g.translate(c.width / 2, c.height / 2); g.rotate(Math.PI / 2); g.drawImage(o, -o.width / 2, -o.height / 2);
+      C.src = c; C.x = 0; C.y = 0; C.s = 0; fit(); drawCrop();
+    });
+    $('cropNo').addEventListener('click', function () { var d = C.done; closeCrop(); if (d) d(null); });
+    $('cropYes').addEventListener('click', function () {
+      var N = 480, k = N / C.V, c = document.createElement('canvas'); c.width = N; c.height = N;
+      var g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, N, N);
+      var w = C.src.width * C.s, h = C.src.height * C.s;
+      g.drawImage(C.src, (C.V / 2 + C.x - w / 2) * k, (C.V / 2 + C.y - h / 2) * k, w * k, h * k);
+      var q = 0.85, out = c.toDataURL('image/jpeg', q);
+      while (out.length > 380000 && q > 0.45) { q -= 0.1; out = c.toDataURL('image/jpeg', q); }
+      var d = C.done; closeCrop(); if (d) d(out);
+    });
+  })();
 
   function renumber() {
     kids.forEach(function (k, i) {
@@ -193,16 +276,22 @@
     var cls = el.querySelector('.cls');
     classes.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = HI[c] || c; cls.appendChild(o); });
     monthOptions(el.querySelector('.till'));
-    var file = el.querySelector('.file'); var pic = el.querySelector('.pic');
-    el.querySelector('.photo').addEventListener('click', function () { file.click(); });
-    file.addEventListener('change', function () {
-      var f = file.files && file.files[0]; if (!f) return;
-      var h = el.querySelector('.pHint'); h.className = 'hint pHint'; h.textContent = 'फ़ोटो तैयार हो रही है…';
-      shrink(f).then(function (d) {
+    var pic = el.querySelector('.pic');
+    var cam = el.querySelector('.fileCam'), gal = el.querySelector('.fileGal');
+    el.querySelector('.cam').addEventListener('click', function () { cam.click(); });
+    el.querySelector('.gal').addEventListener('click', function () { gal.click(); });
+    pic.addEventListener('click', function () { gal.click(); });
+    function took(input) {
+      var f = input.files && input.files[0]; input.value = ''; if (!f) return;
+      var h = el.querySelector('.pHint'); h.className = 'hint pHint'; h.textContent = 'फ़ोटो खुल रही है…';
+      openCrop(f, function (d) {
+        if (!d) { h.className = 'hint pHint' + (k.photo ? ' ok' : ''); h.textContent = k.photo ? '✓ फ़ोटो लग गई' : ''; return; }
         k.photo = d; pic.style.backgroundImage = 'url(' + d + ')'; pic.textContent = ''; pic.classList.add('has');
-        h.className = 'hint pHint ok'; h.textContent = '✓ फ़ोटो लग गई';
-      }).catch(function () { h.className = 'hint pHint bad'; h.textContent = 'यह फ़ोटो नहीं खुली, दूसरी चुनें।'; });
-    });
+        h.className = 'hint pHint ok'; h.textContent = '✓ फ़ोटो लग गई (बदलने के लिए फिर से दबाएँ)';
+      });
+    }
+    cam.addEventListener('change', function () { took(cam); });
+    gal.addEventListener('change', function () { took(gal); });
     var roll = el.querySelector('.roll');
     function check() {
       var hint = el.querySelector('.idHint'); var id = idOf(cls.value, roll.value);
