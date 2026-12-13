@@ -2,13 +2,19 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#0b2239">
 <title>लक्ष्य कोचिंग सेंटर - नामांकन फ़ॉर्म</title>
 <style>
   :root { --navy:#0b2239; --navy2:#1f4e78; --gold:#f2b544; --bg:#eef2f8; --ink:#1b2440; --muted:#667085; --bad:#b42318; --good:#067647; --line:#d5ddea; }
   * { box-sizing:border-box; }
+  html, body { overscroll-behavior:none; touch-action:manipulation; }
+  .app { max-width:520px; margin:0 auto; background:var(--bg); min-height:100vh; }
+  @media (min-width:700px) {
+    body { background:#d9e1ec; padding:28px 0; }
+    .app { border-radius:28px; overflow:hidden; box-shadow:0 18px 50px rgba(11,34,57,.22); min-height:0; }
+  }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
   header { background:radial-gradient(120% 90% at 50% 0%,#2a6199 0%,var(--navy2) 38%,var(--navy) 100%); color:#fff; padding:22px 16px 24px; text-align:center; border-bottom:5px solid var(--gold); border-radius:0 0 26px 26px; }
   .logo { width:84px; height:84px; margin:0 auto 10px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.09); border:2px solid rgba(242,181,68,.55); }
@@ -65,6 +71,17 @@
 </style>
 </head>
 <body>
+<script>
+  // Phone par "Desktop site" chalu ho to bhi page phone jaisa hi dikhe (chhota na ho)
+  (function () {
+    var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    var z = 1;
+    if (touch && window.innerWidth > 640 && screen.width > 0 && screen.width < 640) z = window.innerWidth / screen.width;
+    window.__Z = z;
+    if (z > 1) document.documentElement.style.zoom = z.toFixed(3);
+  })();
+</script>
+<div class="app">
 <header>
   <div class="logo">
     <svg viewBox="0 12 120 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LCC logo">
@@ -108,6 +125,7 @@
     <p class="note" style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">स्क्रीनशॉट: पावर बटन और आवाज़ कम वाला बटन एक साथ दबाएँ।</p>
   </div>
 </main>
+</div>
 
 <div class="crop hide" id="crop">
   <h4>फ़ोटो सेट करें</h4>
@@ -217,7 +235,7 @@
   function openCrop(file, done) {
     loadSrc(file).then(function (src) {
       C.src = src; C.done = done; C.x = 0; C.y = 0; C.s = 0; C.ptrs = {};
-      C.V = Math.min(window.innerWidth - 32, 360);
+      C.V = Math.min(window.innerWidth / (window.__Z || 1) - 32, 360);
       var view = $('cropView'), cv = $('cropCv'), d = window.devicePixelRatio || 1;
       view.style.width = C.V + 'px'; view.style.height = C.V + 'px';
       cv.width = Math.round(C.V * d); cv.height = Math.round(C.V * d);
