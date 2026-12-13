@@ -9,7 +9,7 @@
 <style>
   :root { --navy:#0b2239; --navy2:#1f4e78; --gold:#f2b544; --bg:#eef2f8; --ink:#1b2440; --muted:#667085; --bad:#b42318; --good:#067647; --line:#d5ddea; }
   * { box-sizing:border-box; }
-  html, body { overscroll-behavior:none; touch-action:manipulation; }
+  html, body { overscroll-behavior:none; touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
   .app { max-width:520px; margin:0 auto; background:var(--bg); min-height:100vh; }
   .r2 { display:grid; grid-template-columns:1fr; gap:0 12px; }
   .side { display:none; }
@@ -60,6 +60,7 @@
   .crop p { margin:0 0 14px; font-size:13px; color:#b8c7d9; text-align:center; }
   .view { position:relative; overflow:hidden; border-radius:18px; touch-action:none; background:#000; }
   .view canvas { display:block; width:100%; height:100%; }
+  #camVid { display:block; width:100%; height:100%; object-fit:cover; transform:scaleX(-1); }
   .ring { position:absolute; inset:0; border-radius:50%; box-shadow:0 0 0 2000px rgba(0,0,0,.55); border:2px solid rgba(242,181,68,.9); pointer-events:none; }
   .zoom { width:100%; max-width:360px; margin:18px 0 6px; display:flex; align-items:center; gap:10px; font-size:20px; }
   .zoom input { flex:1; padding:0; border:0; accent-color:var(--gold); }
@@ -68,35 +69,41 @@
   .cbar .no { background:#26364a; color:#fff; } .cbar .rot { background:#26364a; color:#fff; flex:0 0 56px; } .cbar .yes { background:var(--gold); color:#1b2440; }
   /* Laptop/computer: poori screen - baayen LCC ki patti, daayen bada form */
   @media (min-width:900px) {
-    .app { max-width:none; display:grid; grid-template-columns:minmax(340px, 34%) 1fr; min-height:100vh; }
-    header { position:sticky; top:0; height:100vh; border-radius:0; border-bottom:0; border-right:5px solid var(--gold);
+    html:not(.phone) .app { max-width:none; display:grid; grid-template-columns:minmax(340px, 34%) 1fr; min-height:100vh; }
+    html:not(.phone) header { position:sticky; top:0; height:100vh; border-radius:0; border-bottom:0; border-right:5px solid var(--gold);
              display:flex; flex-direction:column; justify-content:center; padding:40px 36px; }
-    .logo { width:120px; height:120px; } .logo svg { width:88px; }
-    header .till { align-self:center; }
-    header h1 { font-size:34px; } header .sub { font-size:17px; }
-    .side { display:block; text-align:left; margin:28px auto 0; max-width:340px; }
-    .side ol { margin:0; padding:0; list-style:none; counter-reset:s; }
-    .side li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; margin:0 0 14px; font-size:15px; line-height:1.5; color:#e3ecf7; }
-    .side li::before { content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:var(--gold); color:#1b2440; font-weight:800; display:flex; align-items:center; justify-content:center; }
-    .side .loc { margin-top:22px; font-size:14px; color:#b8c7d9; text-align:center; }
-    main { max-width:820px; width:100%; margin:0 auto; padding:40px 40px 60px; }
-    .card { padding:26px 28px; border-radius:22px; }
-    .r2 { grid-template-columns:1fr 1fr; }
-    .kid { padding:20px 22px; }
-    .go { max-width:360px; display:block; margin-left:auto; margin-right:auto; }
-    .done .idcard { padding:16px; }
+    html:not(.phone) .logo { width:120px; height:120px; } html:not(.phone) .logo svg { width:88px; }
+    html:not(.phone) header .till { align-self:center; }
+    html:not(.phone) header h1 { font-size:34px; } html:not(.phone) header .sub { font-size:17px; }
+    html:not(.phone) .side { display:block; text-align:left; margin:28px auto 0; max-width:340px; }
+    html:not(.phone) .side ol { margin:0; padding:0; list-style:none; counter-reset:s; }
+    html:not(.phone) .side li { counter-increment:s; display:flex; gap:12px; align-items:flex-start; margin:0 0 14px; font-size:15px; line-height:1.5; color:#e3ecf7; }
+    html:not(.phone) .side li::before { content:counter(s); flex:none; width:28px; height:28px; border-radius:50%; background:var(--gold); color:#1b2440; font-weight:800; display:flex; align-items:center; justify-content:center; }
+    html:not(.phone) .side .loc { margin-top:22px; font-size:14px; color:#b8c7d9; text-align:center; }
+    html:not(.phone) main { max-width:820px; width:100%; margin:0 auto; padding:40px 40px 60px; }
+    html:not(.phone) .card { padding:26px 28px; border-radius:22px; }
+    html:not(.phone) .r2 { grid-template-columns:1fr 1fr; }
+    html:not(.phone) .kid { padding:20px 22px; }
+    html:not(.phone) .go { max-width:360px; display:block; margin-left:auto; margin-right:auto; }
+    html:not(.phone) .done .idcard { padding:16px; }
   }
 </style>
 </head>
 <body>
 <script>
-  // Phone par "Desktop site" chalu ho to bhi page phone jaisa hi dikhe (chhota na ho)
+  // Phone par "Desktop site" chalu ho to bhi bilkul phone wala page (na bada, na chhota, na kata)
   (function () {
-    var touch = ('ontouchstart' in window) || navigator.maxTouchPoints > 0;
+    var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     var z = 1;
-    if (touch && window.innerWidth > 640 && screen.width > 0 && screen.width < 640) z = window.innerWidth / screen.width;
+    if (coarse && window.innerWidth > 640 && screen.width > 0 && screen.width < 640) {
+      z = window.innerWidth / screen.width;
+      document.documentElement.classList.add('phone');
+      // scale lock hatao, taaki browser poora page screen me fit kare
+      var m = document.querySelector('meta[name=viewport]');
+      if (m) m.setAttribute('content', 'width=device-width, initial-scale=1');
+      document.documentElement.style.zoom = z.toFixed(3);
+    }
     window.__Z = z;
-    if (z > 1) document.documentElement.style.zoom = z.toFixed(3);
   })();
 </script>
 <div class="app">
@@ -160,6 +167,13 @@
   <div class="view" id="cropView"><canvas id="cropCv"></canvas><div class="ring"></div></div>
   <div class="zoom">➖<input type="range" id="cropZoom" min="1" max="4" step="0.01" value="1">➕</div>
   <div class="cbar"><button type="button" class="no" id="cropNo">रद्द करें</button><button type="button" class="rot" id="cropRot" aria-label="घुमाएँ">⟳</button><button type="button" class="yes" id="cropYes">ठीक है ✓</button></div>
+</div>
+
+<div class="crop hide" id="camBox">
+  <h4>फ़ोटो खींचें</h4>
+  <p>चेहरा गोले के बीच में रखें, फिर "खींचें" दबाएँ।</p>
+  <div class="view" id="camView"><video id="camVid" playsinline autoplay muted></video><div class="ring"></div></div>
+  <div class="cbar"><button type="button" class="no" id="camNo">रद्द करें</button><button type="button" class="yes" id="camSnap">📸 खींचें</button></div>
 </div>
 
 <template id="kidTpl">
@@ -273,6 +287,32 @@
       fit(); $('crop').classList.remove('hide'); document.body.style.overflow = 'hidden'; drawCrop();
     }).catch(function () { done(null); });
   }
+  // ---- Laptop/computer ka camera (webcam): phone par phone ka apna camera khulta hai
+  var cam = { st: null, done: null };
+  var phoneLike = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
+  function openCam(done) {
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) { done(null, 'nocam'); return; }
+    cam.done = done;
+    var V = Math.min(window.innerWidth / (window.__Z || 1) - 32, 420), view = $('camView');
+    view.style.width = V + 'px'; view.style.height = V + 'px';
+    navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 1280 }, height: { ideal: 720 } }, audio: false })
+      .then(function (st) {
+        cam.st = st; var v = $('camVid'); v.srcObject = st; v.play();
+        $('camBox').classList.remove('hide'); document.body.style.overflow = 'hidden';
+      }).catch(function () { var d = cam.done; cam.done = null; if (d) d(null, 'denied'); });
+  }
+  function closeCam() {
+    if (cam.st) { cam.st.getTracks().forEach(function (t) { t.stop(); }); cam.st = null; }
+    $('camVid').srcObject = null; $('camBox').classList.add('hide'); document.body.style.overflow = '';
+  }
+  $('camNo').addEventListener('click', function () { var d = cam.done; cam.done = null; closeCam(); if (d) d(null, 'cancel'); });
+  $('camSnap').addEventListener('click', function () {
+    var v = $('camVid'), w = v.videoWidth, h = v.videoHeight; if (!w || !h) return;
+    var sq = Math.min(w, h), c = document.createElement('canvas'); c.width = sq; c.height = sq;
+    c.getContext('2d').drawImage(v, (w - sq) / 2, (h - sq) / 2, sq, sq, 0, 0, sq, sq);
+    c.toBlob(function (b) { var d = cam.done; cam.done = null; closeCam(); if (d) d(b); }, 'image/jpeg', 0.92);
+  });
+
   function closeCrop() { $('crop').classList.add('hide'); document.body.style.overflow = ''; C.src = null; }
   (function () {
     var view = $('cropView');
@@ -326,12 +366,24 @@
     classes.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = HI[c] || c; cls.appendChild(o); });
     monthOptions(el.querySelector('.till'));
     var pic = el.querySelector('.pic');
-    var cam = el.querySelector('.fileCam'), gal = el.querySelector('.fileGal');
-    el.querySelector('.cam').addEventListener('click', function () { cam.click(); });
+    var camIn = el.querySelector('.fileCam'), gal = el.querySelector('.fileGal');
+    el.querySelector('.cam').addEventListener('click', function () {
+      if (phoneLike) { camIn.click(); return; }
+      openCam(function (blob, why) {
+        if (blob) { useFile(blob); return; }
+        if (why === 'nocam' || why === 'denied') {
+          var h = el.querySelector('.pHint'); h.className = 'hint pHint bad';
+          h.textContent = 'कैमरा नहीं खुला (अनुमति दें या कैमरा जाँचें)। चाहें तो गैलरी से फ़ोटो चुनें।';
+        }
+      });
+    });
     el.querySelector('.gal').addEventListener('click', function () { gal.click(); });
     pic.addEventListener('click', function () { gal.click(); });
     function took(input) {
       var f = input.files && input.files[0]; input.value = ''; if (!f) return;
+      useFile(f);
+    }
+    function useFile(f) {
       var h = el.querySelector('.pHint'); h.className = 'hint pHint'; h.textContent = 'फ़ोटो खुल रही है…';
       openCrop(f, function (d) {
         if (!d) { h.className = 'hint pHint' + (k.photo ? ' ok' : ''); h.textContent = k.photo ? '✓ फ़ोटो लग गई' : ''; return; }
@@ -339,7 +391,7 @@
         h.className = 'hint pHint ok'; h.textContent = '✓ फ़ोटो लग गई (बदलने के लिए फिर से दबाएँ)';
       });
     }
-    cam.addEventListener('change', function () { took(cam); });
+    camIn.addEventListener('change', function () { took(camIn); });
     gal.addEventListener('change', function () { took(gal); });
     var roll = el.querySelector('.roll');
     function check() {
