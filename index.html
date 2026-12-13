@@ -9,8 +9,8 @@
 <style>
   :root { --navy:#0b2239; --navy2:#1f4e78; --gold:#f2b544; --bg:#eef2f8; --ink:#1b2440; --muted:#667085; --bad:#b42318; --good:#067647; --line:#d5ddea; }
   * { box-sizing:border-box; }
-  html, body { overscroll-behavior:none; touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
-  .app { max-width:520px; margin:0 auto; background:var(--bg); min-height:100vh; }
+  html, body { touch-action:manipulation; -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+  .app { max-width:520px; margin:0 auto; background:var(--bg); min-height:calc(100vh / var(--z, 1)); }
   .r2 { display:grid; grid-template-columns:1fr; gap:0 12px; }
   .side { display:none; }
   body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
@@ -67,6 +67,48 @@
   .cbar { width:100%; max-width:360px; display:flex; gap:10px; margin-top:12px; }
   .cbar button { flex:1; border:0; border-radius:12px; padding:14px; font-size:16px; font-weight:800; cursor:pointer; }
   .cbar .no { background:#26364a; color:#fff; } .cbar .rot { background:#26364a; color:#fff; flex:0 0 56px; } .cbar .yes { background:var(--gold); color:#1b2440; }
+  select:disabled { background:#f2f4f7; color:#98a2b3; }
+  .crop, .sheetWrap { overscroll-behavior:contain; }
+  /* Safe & Secure patti, sawal-jawab button, neeche ki line */
+  .secure { display:flex; align-items:center; gap:11px; background:#ecfdf3; border:1px solid #abefc6; color:#05603a; border-radius:14px; padding:10px 12px; margin-bottom:12px; font-size:13px; line-height:1.45; }
+  .secure .ic { flex:none; width:34px; height:34px; border-radius:50%; background:#067647; display:flex; align-items:center; justify-content:center; }
+  .secure b { display:block; font-size:14.5px; }
+  .faqBtn { display:flex; align-items:center; gap:12px; text-decoration:none; background:#fff; border:1.5px solid #f2d79a; border-radius:16px; padding:12px 14px; margin-bottom:14px; color:var(--ink); box-shadow:0 2px 10px rgba(11,34,57,.06); }
+  .faqBtn .q { flex:none; width:38px; height:38px; border-radius:50%; background:var(--gold); color:#1b2440; font-weight:900; font-size:20px; display:flex; align-items:center; justify-content:center; }
+  .faqBtn b { display:block; font-size:15px; } .faqBtn small { color:var(--muted); font-size:12.5px; }
+  .faqBtn .ar { margin-left:auto; font-size:24px; color:var(--navy2); }
+  .foot { text-align:center; color:var(--muted); font-size:12.5px; line-height:1.8; padding:6px 0 4px; }
+  .foot b { color:var(--navy2); }
+  /* Sawal-jawab page */
+  .fq h2 { margin:0 0 6px; font-size:20px; color:var(--navy); }
+  .fq .fh { margin:20px 0 4px; font-size:16px; color:var(--navy); }
+  .prin { display:flex; align-items:center; gap:12px; background:linear-gradient(135deg,#0b2239,#1f4e78); color:#fff; border-radius:16px; padding:14px; margin:14px 0 4px; }
+  .prin .av { flex:none; width:54px; height:54px; border-radius:50%; background:var(--gold); color:#1b2440; font-size:25px; font-weight:900; display:flex; align-items:center; justify-content:center; border:3px solid rgba(255,255,255,.35); }
+  .prin small { display:block; color:#cfdcec; font-size:12.5px; } .prin b { display:block; font-size:19px; margin:1px 0; }
+  .feat { display:grid; grid-template-columns:1fr; gap:8px; margin-top:10px; }
+  .feat > div { display:flex; gap:11px; align-items:flex-start; background:#f6f8fb; border-radius:12px; padding:10px 12px; font-size:13.5px; line-height:1.5; color:#344054; }
+  .feat i { font-style:normal; font-size:21px; flex:none; line-height:1.2; }
+  .feat b { display:block; font-size:14.5px; color:var(--navy); }
+  .fq details { border:1.5px solid var(--line); border-radius:14px; margin-top:10px; background:#fff; }
+  .fq summary { list-style:none; cursor:pointer; padding:13px 14px; font-weight:700; font-size:15px; display:flex; gap:10px; align-items:center; }
+  .fq summary::-webkit-details-marker { display:none; }
+  .fq summary::after { content:'\203A'; margin-left:auto; font-size:24px; line-height:1; color:var(--navy2); transition:transform .2s; }
+  .fq details[open] { border-color:#f2d79a; background:#fffcf3; }
+  .fq details[open] summary::after { transform:rotate(90deg); }
+  .fq details > div { padding:0 14px 14px; font-size:14.5px; line-height:1.7; color:#2b3550; }
+  /* Neeche se khulne wali patti (password kyon?) */
+  .lblRow { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:12px 0 5px; }
+  .lblRow label { margin:0; }
+  .why { flex:none; border:1px solid #f2d79a; background:#fff8e6; color:#8a5a00; border-radius:20px; padding:4px 11px; font-size:12.5px; font-weight:700; cursor:pointer; font-family:inherit; }
+  .sheetWrap { position:fixed; inset:0; z-index:60; background:rgba(8,18,32,.55); display:flex; align-items:flex-end; justify-content:center; animation:fade .2s ease both; }
+  .sheet { background:#fff; width:100%; max-width:520px; border-radius:22px 22px 0 0; padding:10px 18px 18px; max-height:calc(88vh / var(--z, 1)); overflow:auto; animation:up .3s cubic-bezier(.2,.8,.2,1) both; }
+  .sheet .grab { width:44px; height:5px; border-radius:3px; background:#d0d7e2; margin:0 auto 12px; }
+  .sheet h3 { margin:0 0 8px; font-size:18px; color:var(--navy); }
+  .sheet ul { margin:0; padding-left:20px; font-size:14.5px; line-height:1.7; color:#2b3550; }
+  .sheet li { margin-bottom:4px; }
+  .sheet .more { display:block; text-align:center; margin-top:12px; color:var(--navy2); font-weight:700; text-decoration:none; font-size:14.5px; }
+  @keyframes up { from { transform:translateY(100%); } to { transform:none; } }
+  @keyframes fade { from { opacity:0; } to { opacity:1; } }
   /* Laptop/computer: poori screen - baayen LCC ki patti, daayen bada form */
   @media (min-width:900px) {
     html:not(.phone) .app { max-width:none; display:grid; grid-template-columns:minmax(340px, 34%) 1fr; min-height:100vh; }
@@ -86,6 +128,9 @@
     html:not(.phone) .kid { padding:20px 22px; }
     html:not(.phone) .go { max-width:360px; display:block; margin-left:auto; margin-right:auto; }
     html:not(.phone) .done .idcard { padding:16px; }
+    html:not(.phone) .feat { grid-template-columns:1fr 1fr; }
+    html:not(.phone) .sheetWrap { align-items:center; }
+    html:not(.phone) .sheet { border-radius:22px; }
   }
 </style>
 </head>
@@ -109,6 +154,7 @@
       }
       d.classList.toggle('phone', phone);
       d.style.zoom = z === 1 ? '' : z.toFixed(4);
+      d.style.setProperty('--z', String(z));
       window.__Z = z;
     }
     fit();
@@ -142,6 +188,9 @@
   </div>
 </header>
 <main>
+  <div class="secure"><div class="ic"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></div><div><b>सुरक्षित फ़ॉर्म · Safe &amp; Secure</b>आपकी जानकारी सिर्फ़ लक्ष्य कोचिंग सेंटर तक पहुँचती है।</div></div>
+  <a class="faqBtn" id="faqBtn" href="#sawal"><span class="q">?</span><span><b>यह फ़ॉर्म क्यों भरा जा रहा है?</b><small>सभी सवालों के जवाब यहाँ पढ़ें</small></span><span class="ar">›</span></a>
+  <div id="formArea">
   <div class="card" id="loading"><p class="note" style="text-align:center;margin:0">कृपया रुकिए…</p></div>
 
   <div class="card hide" id="closed">
@@ -167,6 +216,28 @@
     <a class="wa" id="waSave" target="_blank" rel="noopener">अपने WhatsApp पर सेव करें</a>
     <p class="note" style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">स्क्रीनशॉट: पावर बटन और आवाज़ कम वाला बटन एक साथ दबाएँ।</p>
   </div>
+  </div>
+  <section class="card fq hide" id="faq">
+    <h2>यह फ़ॉर्म क्यों भरा जा रहा है?</h2>
+    <p class="note" style="margin:0">लक्ष्य कोचिंग सेंटर अब अपना मोबाइल ऐप ला रहा है। इस फ़ॉर्म से आपकी जानकारी ऐप में जोड़ी जाएगी, ताकि ऐप आते ही आप अपनी <b>ID</b> और <b>पासवर्ड</b> से लॉगिन कर सकें। कोचिंग का पूरा हिसाब अब कॉपी-डायरी की जगह आपके फ़ोन में रहेगा।</p>
+    <div class="prin"><div class="av">ल</div><div><small>प्रधानाचार्य</small><b>लक्ष्मण सर</b><small>लक्ष्य कोचिंग सेंटर, शिवहर</small></div></div>
+    <h3 class="fh">📱 ऐप में आप क्या-क्या कर पाएँगे</h3>
+    <div class="feat"><div><i>🧾</i><span><b>फ़ीस और रसीद</b>कब कितनी फ़ीस जमा हुई, कितनी बाकी है। हर जमा की पक्की रसीद ऐप में।</span></div><div><i>💳</i><span><b>UPI से फ़ीस</b>ऐप से ही UPI पर फ़ीस भेजें। सर के पक्का करते ही रसीद आ जाएगी।</span></div><div><i>🔔</i><span><b>याद दिलाना</b>फ़ीस और टेस्ट की याद फ़ोन पर सूचना (notification) से।</span></div><div><i>✅</i><span><b>हाज़िरी</b>अपनी रोज़ की हाज़िरी ऐप में देखें।</span></div><div><i>📚</i><span><b>होमवर्क</b>शिक्षक का दिया होमवर्क, फ़ोटो के साथ, सीधे ऐप में।</span></div><div><i>📝</i><span><b>रविवार टेस्ट</b>हर हफ़्ते के टेस्ट की तारीख, विषय और पूरी जानकारी।</span></div><div><i>📢</i><span><b>सूचना पट्ट</b>छुट्टी और ज़रूरी सूचनाएँ, सब एक जगह।</span></div><div><i>⏰</i><span><b>अलार्म</b>सुबह उठने, पढ़ाई और होमवर्क का अलार्म।</span></div><div><i>👫</i><span><b>भाई-बहन एक फ़ोन में</b>एक ही लॉगिन से सभी भाई-बहन का हिसाब देखें।</span></div></div>
+    <h3 class="fh">❓ आपके सवाल</h3>
+    <details><summary>ID कैसे बनती है?</summary><div>आपकी कक्षा का कोड और रोल नंबर मिलकर ID बनती है। जैसे: कक्षा 10, रोल 5 → <b>1005</b>। 12 साइंस, रोल 24 → <b>12S24</b>। ऐप में लॉगिन के समय यही ID लगेगी। रोल नंबर भरते ही फ़ॉर्म में आपकी ID दिख जाती है।</div></details>
+    <details><summary>पासवर्ड क्यों बनाना है?</summary><div>ऐप में लॉगिन के लिए। पासवर्ड आप खुद बनाते हैं, इसलिए यह सिर्फ़ आपको पता रहेगा। किसी शिक्षक को भी नहीं दिखता। ऐसा पासवर्ड रखें जो आपको याद रहे, और किसी को न बताएँ।</div></details>
+    <details><summary>फ़ोटो क्यों माँगी जा रही है?</summary><div>पहचान के लिए। ऐप में आपके नाम के साथ यही फ़ोटो दिखेगी, ताकि शिक्षक तुरंत पहचान सकें। साफ़ चेहरे वाली फ़ोटो लगाएँ।</div></details>
+    <details><summary>WhatsApp नंबर क्यों?</summary><div>कोचिंग की ज़रूरी बात और सूचना के लिए। एक नंबर से फ़ॉर्म एक ही बार जमा होता है, इसलिए भाई-बहन हों तो सबका एक साथ भरें।</div></details>
+    <details><summary>फ़ीस की जानकारी क्यों भरनी है?</summary><div>ताकि ऐप में आपका हिसाब सही से शुरू हो: मासिक फ़ीस कितनी है, किस महीने तक जमा है और कुछ बाकी है या नहीं। सर इसे जाँचकर ही ऐप में डालेंगे।</div></details>
+    <details><summary>भाई या बहन भी पढ़ते हैं तो?</summary><div>"+ एक और बच्चा" दबाकर एक ही फ़ॉर्म में 4 बच्चों तक भर सकते हैं। ऐप में एक ही फ़ोन से सबका देख पाएँगे।</div></details>
+    <details><summary>कुछ गलत भर दिया तो?</summary><div>फ़ॉर्म एक बार ही जमा होता है। कुछ गलत भर गया हो तो कोचिंग में सर को बता दें, वे ठीक कर देंगे।</div></details>
+    <details><summary>क्या मेरी जानकारी सुरक्षित है?</summary><div>हाँ। फ़ॉर्म सुरक्षित (HTTPS) कनेक्शन से जाता है और जानकारी सिर्फ़ लक्ष्य कोचिंग सेंटर के पास रहती है, किसी और को नहीं दी जाती। आपका पासवर्ड किसी शिक्षक को नहीं दिखता।</div></details>
+    <details><summary>क्या कोई पैसा लगेगा?</summary><div>नहीं, यह फ़ॉर्म बिल्कुल मुफ़्त है। फ़ॉर्म के नाम पर कोई पैसा या OTP माँगे तो न दें।</div></details>
+    <details><summary>फ़ॉर्म कब तक भर सकते हैं?</summary><div><span class="untilTxt">20 दिसंबर</span> तक। उसके बाद यह लिंक बंद हो जाएगा।</div></details>
+    <details><summary>ऐप कब और कहाँ मिलेगा?</summary><div>ऐप तैयार होते ही कोचिंग में और WhatsApp ग्रुप में बता दिया जाएगा। तब इसी ID और पासवर्ड से लॉगिन करें।</div></details>
+    <button type="button" class="go" id="faqBack">← फ़ॉर्म पर वापस जाएँ</button>
+  </section>
+  <footer class="foot">🔒 Safe &amp; Secure · Managed by: <b>All LCC Members</b><br>प्रधानाचार्य: <b>लक्ष्मण सर</b> · लक्ष्य कोचिंग सेंटर, शिवहर</footer>
 </main>
 </div>
 
@@ -183,6 +254,21 @@
   <p>चेहरा गोले के बीच में रखें, फिर "खींचें" दबाएँ।</p>
   <div class="view" id="camView"><video id="camVid" playsinline autoplay muted></video><div class="ring"></div></div>
   <div class="cbar"><button type="button" class="no" id="camNo">रद्द करें</button><button type="button" class="yes" id="camSnap">📸 खींचें</button></div>
+</div>
+
+<div class="sheetWrap hide" id="why">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="whyT">
+    <div class="grab"></div>
+    <h3 id="whyT">🔑 पासवर्ड क्यों बनाना है?</h3>
+    <ul>
+      <li>लक्ष्य कोचिंग सेंटर का अपना ऐप जल्द आने वाला है। उसमें लॉगिन के लिए आपकी <b>ID</b> और यही <b>पासवर्ड</b> लगेगा।</li>
+      <li>पासवर्ड आप खुद बनाते हैं, इसलिए यह सिर्फ़ आपको पता रहेगा। किसी शिक्षक को भी नहीं दिखता।</li>
+      <li>ऐसा पासवर्ड रखें जो आपको याद रहे, पर दूसरे अंदाज़ा न लगा सकें।</li>
+      <li>फ़ॉर्म जमा होने पर ID और पासवर्ड का स्क्रीनशॉट ज़रूर ले लें। किसी को अपना पासवर्ड न बताएँ।</li>
+    </ul>
+    <button type="button" class="go" id="whyOk">समझ गया ✓</button>
+    <a href="#sawal" class="more" id="whyMore">सभी सवाल-जवाब पढ़ें ›</a>
+  </div>
 </div>
 
 <template id="kidTpl">
@@ -205,13 +291,12 @@
     <div class="hint idHint"></div>
     <div class="row">
       <div><label>मासिक फ़ीस (₹)</label><input class="fee" type="tel" inputmode="numeric" maxlength="5" placeholder="जैसे: 800"></div>
-      <div><label>फ़ीस कब तक जमा है</label><select class="till"></select></div>
+      <div><label>कुछ बाकी है? (₹)</label><input class="dues" type="tel" inputmode="numeric" maxlength="6" placeholder="नहीं तो खाली"></div>
     </div>
-    <div class="r2">
-      <div><label>कुछ बाकी है? (₹, न हो तो खाली छोड़ें)</label><input class="dues" type="tel" inputmode="numeric" maxlength="6" placeholder="0"></div>
-      <div><label>पासवर्ड बनाएँ (कम से कम 6 अक्षर)</label>
-      <div class="pw"><input class="pass" type="password" maxlength="30" placeholder="याद रहने वाला पासवर्ड"><button type="button" class="eye">दिखाएँ</button></div></div>
-    </div>
+    <label>फ़ीस किस महीने तक जमा है</label>
+    <div class="row"><select class="tm" aria-label="महीना"></select><select class="ty" aria-label="साल"></select></div>
+    <div class="lblRow"><label>पासवर्ड बनाएँ (कम से कम 6 अक्षर)</label><button type="button" class="why">❓ क्यों?</button></div>
+    <div class="pw"><input class="pass" type="password" maxlength="30" placeholder="याद रहने वाला पासवर्ड"><button type="button" class="eye">दिखाएँ</button></div>
     <div class="hint kHint"></div>
   </div>
 </template>
@@ -243,18 +328,34 @@
     return c + (r < 10 ? '0' + r : String(r));
   }
 
-  function monthOptions(sel) {
-    var now = new Date(); var y = now.getFullYear(); var m = now.getMonth();
-    var o = document.createElement('option'); o.value = ''; o.textContent = 'चुनें'; sel.appendChild(o);
-    var n = document.createElement('option'); n.value = 'none'; n.textContent = 'कोई नहीं (नया एडमिशन)'; sel.appendChild(n);
-    for (var i = 0; i < 12; i++) {
-      var yy = y, mm = m - i; while (mm < 0) { mm += 12; yy--; }
-      var op = document.createElement('option');
-      op.value = yy + '-' + (mm + 1 < 10 ? '0' : '') + (mm + 1);
-      op.textContent = MONTHS[mm] + ' ' + yy;
-      sel.appendChild(op);
-    }
+  // Fees kab tak jama: koi bhi mahina + koi bhi saal (ya naya admission)
+  function tillOptions(tm, ty) {
+    function add(sel, v, t) { var o = document.createElement('option'); o.value = v; o.textContent = t; sel.appendChild(o); }
+    add(tm, '', 'महीना चुनें'); add(tm, 'none', 'नया एडमिशन');
+    MONTHS.forEach(function (m, i) { add(tm, (i < 9 ? '0' : '') + (i + 1), m); });
+    var y = new Date().getFullYear();
+    add(ty, '', 'साल चुनें');
+    for (var yy = y - 2; yy <= y + 1; yy++) add(ty, String(yy), String(yy));
+    function sync() { var n = tm.value === 'none'; ty.disabled = n; if (n) ty.value = ''; }
+    tm.addEventListener('change', sync);
+    return sync;
   }
+
+  // Bhara hua form bacha rahe (page refresh / camera ke baad bhi)
+  var DRAFT = 'lcc_adm_draft_v1', saveT = 0;
+  function saveDraft() {
+    clearTimeout(saveT);
+    saveT = setTimeout(function () {
+      var d = { wa: $('wa').value, kids: kids.map(function (k) {
+        var g = function (c) { return k.el.querySelector('.' + c).value; };
+        return { name: g('name'), father: g('father'), cls: g('cls'), roll: g('roll'), fee: g('fee'), dues: g('dues'),
+          tm: g('tm'), ty: g('ty'), pass: g('pass'), photo: k.photo };
+      }) };
+      try { sessionStorage.setItem(DRAFT, JSON.stringify(d)); }
+      catch (e) { try { d.kids.forEach(function (x) { x.photo = ''; }); sessionStorage.setItem(DRAFT, JSON.stringify(d)); } catch (e2) {} }
+    }, 300);
+  }
+  function loadDraft() { try { return JSON.parse(sessionStorage.getItem(DRAFT) || 'null'); } catch (e) { return null; } }
 
   // ---- फ़ोटो काटना (crop): खिसकाओ, छोटा-बड़ा करो, घुमाओ; 480x480 JPEG
   var C = { src: null, s: 1, min: 1, x: 0, y: 0, V: 300, done: null, ptrs: {}, last: null };
@@ -368,12 +469,13 @@
     $('addKid').classList.toggle('hide', kids.length >= 4);
   }
 
-  function addKid() {
+  function addKid(pre) {
     var el = $('kidTpl').content.firstElementChild.cloneNode(true);
     var k = { el: el, photo: '', checkT: 0, idOk: false };
     var cls = el.querySelector('.cls');
     classes.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = HI[c] || c; cls.appendChild(o); });
-    monthOptions(el.querySelector('.till'));
+    var syncTill = tillOptions(el.querySelector('.tm'), el.querySelector('.ty'));
+    el.querySelector('.why').addEventListener('click', openWhy);
     var pic = el.querySelector('.pic');
     var camIn = el.querySelector('.fileCam'), gal = el.querySelector('.fileGal');
     el.querySelector('.cam').addEventListener('click', function () {
@@ -396,9 +498,12 @@
       var h = el.querySelector('.pHint'); h.className = 'hint pHint'; h.textContent = 'फ़ोटो खुल रही है…';
       openCrop(f, function (d) {
         if (!d) { h.className = 'hint pHint' + (k.photo ? ' ok' : ''); h.textContent = k.photo ? '✓ फ़ोटो लग गई' : ''; return; }
-        k.photo = d; pic.style.backgroundImage = 'url(' + d + ')'; pic.textContent = ''; pic.classList.add('has');
-        h.className = 'hint pHint ok'; h.textContent = '✓ फ़ोटो लग गई (बदलने के लिए फिर से दबाएँ)';
+        setPhoto(d); saveDraft();
       });
+    }
+    function setPhoto(d) {
+      k.photo = d; pic.style.backgroundImage = 'url(' + d + ')'; pic.textContent = ''; pic.classList.add('has');
+      var h = el.querySelector('.pHint'); h.className = 'hint pHint ok'; h.textContent = '✓ फ़ोटो लग गई (बदलने के लिए फिर से दबाएँ)';
     }
     camIn.addEventListener('change', function () { took(camIn); });
     gal.addEventListener('change', function () { took(gal); });
@@ -426,9 +531,17 @@
     var pass = el.querySelector('.pass'); var eye = el.querySelector('.eye');
     eye.addEventListener('click', function () { var s = pass.type === 'password'; pass.type = s ? 'text' : 'password'; eye.textContent = s ? 'छिपाएँ' : 'दिखाएँ'; });
     el.querySelector('.x').addEventListener('click', function () {
-      kids = kids.filter(function (o) { return o !== k; }); el.remove(); renumber();
+      kids = kids.filter(function (o) { return o !== k; }); el.remove(); renumber(); saveDraft();
     });
     kids.push(k); $('kids').appendChild(el); renumber();
+    if (pre) {
+      ['name', 'father', 'cls', 'roll', 'fee', 'dues', 'tm', 'ty', 'pass'].forEach(function (c) {
+        if (pre[c] != null) el.querySelector('.' + c).value = pre[c];
+      });
+      syncTill();
+      if (pre.photo) setPhoto(pre.photo);
+      if (cls.value && roll.value) check();
+    }
   }
 
   function err(msg) { var e = $('err'); e.textContent = msg; e.classList.remove('hide'); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
@@ -449,10 +562,11 @@
       if (!v('cls')) return bad('बच्चा ' + n + ': कक्षा चुनें।');
       if (!idOf(v('cls'), v('roll'))) return bad('बच्चा ' + n + ': रोल नंबर भरें।');
       if (v('fee') === '') return bad('बच्चा ' + n + ': मासिक फ़ीस भरें।');
-      if (!v('till')) return bad('बच्चा ' + n + ': फ़ीस कब तक जमा है, चुनें।');
+      if (!v('tm')) return bad('बच्चा ' + n + ': फ़ीस किस महीने तक जमा है, चुनें।');
+      if (v('tm') !== 'none' && !v('ty')) return bad('बच्चा ' + n + ': फ़ीस किस साल तक जमा है, चुनें।');
       if (v('pass').length < 6) return bad('बच्चा ' + n + ': पासवर्ड कम से कम 6 अक्षर का बनाएँ।');
       out.push({ name: v('name'), father: v('father'), cls: v('cls'), roll: parseInt(v('roll'), 10), fee: parseInt(v('fee'), 10),
-        dues: parseInt(v('dues') || '0', 10), paidTill: v('till') === 'none' ? '' : v('till'), password: v('pass'), photo: kids[i].photo });
+        dues: parseInt(v('dues') || '0', 10), paidTill: v('tm') === 'none' ? '' : v('ty') + '-' + v('tm'), password: v('pass'), photo: kids[i].photo });
     }
     return { whatsapp: wa, kids: out };
   }
@@ -487,7 +601,7 @@
       var saved = { whatsapp: data.whatsapp, kids: r.kids.map(function (k, i) {
         return { id: k.id, name: k.name, cls: k.cls, password: data.kids[i].password, photo: '' };
       }) };
-      try { localStorage.setItem(DONE_KEY, JSON.stringify(saved)); } catch (x) {}
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(saved)); sessionStorage.removeItem(DRAFT); } catch (x) {}
       saved.kids.forEach(function (k, i) { k.photo = data.kids[i].photo; });
       showDone(saved);
     }).catch(function () { err('इंटरनेट नहीं है या धीमा है। फिर से "फ़ॉर्म जमा करें" दबाएँ।'); })
@@ -496,6 +610,33 @@
 
   $('addKid').addEventListener('click', function () { addKid(); kids[kids.length - 1].el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
   $('wa').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+  $('form').addEventListener('input', saveDraft);
+  $('form').addEventListener('change', saveDraft);
+
+  // ---- "पासवर्ड क्यों?" वाली पट्टी
+  function openWhy() { $('why').classList.remove('hide'); document.body.style.overflow = 'hidden'; }
+  function closeWhy() { $('why').classList.add('hide'); document.body.style.overflow = ''; }
+  $('whyOk').addEventListener('click', closeWhy);
+  $('why').addEventListener('click', function (e) { if (e.target === this) closeWhy(); });
+
+  // ---- सवाल-जवाब पेज (#sawal): पीछे जाने पर फ़ॉर्म वहीं मिले
+  var R = { y: 0, inApp: false };
+  function goFaq() { R.y = window.scrollY; R.inApp = true; }
+  $('faqBtn').addEventListener('click', goFaq);
+  $('whyMore').addEventListener('click', function () { closeWhy(); goFaq(); });
+  function route() {
+    var f = location.hash === '#sawal';
+    $('faq').classList.toggle('hide', !f);
+    $('formArea').classList.toggle('hide', f);
+    $('faqBtn').classList.toggle('hide', f);
+    if (f) { window.scrollTo(0, 0); } else { R.inApp = false; window.scrollTo(0, R.y || 0); }
+  }
+  window.addEventListener('hashchange', route);
+  $('faqBack').addEventListener('click', function () {
+    if (R.inApp) { history.back(); return; }
+    history.replaceState(null, '', location.pathname + location.search); route();
+  });
+  route();
 
   var done = null;
   try { done = JSON.parse(localStorage.getItem(DONE_KEY) || 'null'); } catch (x) {}
@@ -506,7 +647,11 @@
     if (!s.open) { show('closed'); return; }
     var u = new Date(s.until);
     var t = $('till'); t.textContent = u.getDate() + ' ' + MONTHS[u.getMonth()] + ' तक खुला है'; t.classList.remove('hide');
-    addKid(); show('form');
+    Array.prototype.forEach.call(document.querySelectorAll('.untilTxt'), function (x) { x.textContent = u.getDate() + ' ' + MONTHS[u.getMonth()]; });
+    var dr = loadDraft();
+    if (dr && dr.kids && dr.kids.length) { $('wa').value = dr.wa || ''; dr.kids.slice(0, 4).forEach(function (x) { addKid(x); }); }
+    else addKid();
+    show('form');
   }).catch(function () {
     $('loading').innerHTML = '<p class="note" style="text-align:center;margin:0;color:#b42318">इंटरनेट नहीं है। इंटरनेट चालू करके पेज दोबारा खोलें।</p>';
   });
