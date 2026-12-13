@@ -91,16 +91,16 @@
 </head>
 <body>
 <script>
-  // Phone par "Desktop site" chalu ho to bhi bilkul phone wala page (na bada, na chhota, na kata)
+  // Phone par "Desktop site" chalu ho tabhi (normal mobile par kuch nahi badalta):
+  // browser khud ko computer batata hai, par screen phone ki hai -> page ko phone jitna kar do.
   (function () {
+    var ua = navigator.userAgent || '';
+    var phoneUa = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
     var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
     var z = 1;
-    if (coarse && window.innerWidth > 640 && screen.width > 0 && screen.width < 640) {
+    if (!phoneUa && coarse && screen.width > 0 && screen.width < 640 && window.innerWidth > 640) {
       z = window.innerWidth / screen.width;
       document.documentElement.classList.add('phone');
-      // scale lock hatao, taaki browser poora page screen me fit kare
-      var m = document.querySelector('meta[name=viewport]');
-      if (m) m.setAttribute('content', 'width=device-width, initial-scale=1');
       document.documentElement.style.zoom = z.toFixed(3);
     }
     window.__Z = z;
