@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0b2239">
+<title>लक्ष्य कोचिंग सेंटर - नामांकन फ़ॉर्म</title>
+<style>
+  :root { --navy:#0b2239; --navy2:#1f4e78; --gold:#f2b544; --bg:#eef2f8; --ink:#1b2440; --muted:#667085; --bad:#b42318; --good:#067647; --line:#d5ddea; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:system-ui,-apple-system,"Noto Sans Devanagari","Segoe UI",Roboto,sans-serif; -webkit-tap-highlight-color:transparent; }
+  header { background:radial-gradient(120% 90% at 50% 0%,#2a6199 0%,var(--navy2) 38%,var(--navy) 100%); color:#fff; padding:22px 16px 24px; text-align:center; border-bottom:5px solid var(--gold); border-radius:0 0 26px 26px; }
+  .logo { width:84px; height:84px; margin:0 auto 10px; border-radius:50%; display:flex; align-items:center; justify-content:center; background:rgba(255,255,255,.09); border:2px solid rgba(242,181,68,.55); }
+  .logo svg { width:62px; height:auto; display:block; }
+  header h1 { margin:0; font-size:25px; font-weight:800; }
+  header .sub { margin:4px 0 0; font-size:14px; color:#cfdcec; }
+  header .till { display:inline-block; margin-top:10px; background:rgba(242,181,68,.18); border:1px solid rgba(242,181,68,.6); color:#ffe6a8; padding:5px 12px; border-radius:20px; font-size:13px; font-weight:600; }
+  main { max-width:520px; margin:0 auto; padding:16px 14px 40px; }
+  .card { background:#fff; border-radius:18px; padding:16px; margin-bottom:14px; box-shadow:0 2px 10px rgba(11,34,57,.06); }
+  label { display:block; font-size:13.5px; color:var(--muted); margin:12px 0 5px; font-weight:600; }
+  input, select { width:100%; font-size:16px; padding:12px; border:1.5px solid var(--line); border-radius:12px; background:#fff; color:var(--ink); font-family:inherit; }
+  input:focus, select:focus { outline:none; border-color:var(--navy2); box-shadow:0 0 0 3px rgba(31,78,120,.12); }
+  .row { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .kid { border:1.5px solid var(--line); border-radius:16px; padding:14px; margin-top:14px; animation:in .35s ease both; }
+  @keyframes in { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:none; } }
+  .kid h3 { margin:0; font-size:17px; display:flex; justify-content:space-between; align-items:center; }
+  .x { background:none; border:0; color:var(--bad); font-size:14px; font-weight:700; padding:4px 8px; cursor:pointer; }
+  .photo { display:flex; align-items:center; gap:14px; margin-top:12px; cursor:pointer; }
+  .pic { width:72px; height:72px; border-radius:50%; border:2px dashed #9fb2c8; display:flex; align-items:center; justify-content:center; background:#f6f8fb center/cover no-repeat; color:#6b7f95; font-size:26px; flex:none; }
+  .pic.has { border:3px solid var(--gold); }
+  .photo span { color:var(--navy2); font-weight:700; font-size:15px; }
+  .hint { font-size:13px; margin-top:6px; min-height:18px; }
+  .ok { color:var(--good); font-weight:700; }
+  .bad { color:var(--bad); font-weight:600; }
+  .pw { position:relative; }
+  .pw button { position:absolute; right:6px; top:6px; bottom:6px; border:0; background:#eef2f8; border-radius:9px; padding:0 12px; font-size:13px; font-weight:700; color:var(--navy2); }
+  .add { width:100%; margin-top:14px; padding:14px; border:2px dashed #9fb2c8; border-radius:16px; background:none; color:var(--navy2); font-size:16px; font-weight:700; cursor:pointer; }
+  .go { width:100%; margin-top:16px; padding:16px; border:0; border-radius:14px; background:var(--navy); color:#fff; font-size:18px; font-weight:800; cursor:pointer; }
+  .go:disabled { opacity:.6; }
+  .err { background:#fef3f2; border:1px solid #fecdca; color:var(--bad); border-radius:12px; padding:10px 12px; margin-top:12px; font-weight:600; font-size:14.5px; }
+  .hide { display:none !important; }
+  .done h2 { margin:6px 0 2px; text-align:center; color:var(--good); }
+  .idcard { display:flex; gap:12px; align-items:center; border:2px dashed var(--gold); background:#fffaf0; border-radius:16px; padding:12px; margin-top:12px; }
+  .idcard .pic { width:58px; height:58px; border-style:solid; }
+  .idcard b { font-size:17px; }
+  .big { font-size:22px; font-weight:800; letter-spacing:1px; color:var(--navy); }
+  .note { font-size:14px; line-height:1.6; color:var(--ink); }
+  .wa { display:block; text-align:center; text-decoration:none; margin-top:14px; padding:14px; border-radius:14px; background:#1fa855; color:#fff; font-weight:800; font-size:16px; }
+  .spin { display:inline-block; width:16px; height:16px; border:2.5px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:8px; }
+  @keyframes sp { to { transform:rotate(360deg); } }
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">
+    <svg viewBox="0 12 120 92" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="LCC logo">
+      <g transform="translate(0,4.5)">
+        <path d="M58 96C47 86 29 82 12 85L12 62C29 59 47 63 58 74Z" fill="#ffffff"/>
+        <path d="M62 96C73 86 91 82 108 85L108 62C91 59 73 63 62 74Z" fill="#bfd4ea"/>
+        <circle cx="60" cy="38" r="21" fill="none" stroke="#f2b544" stroke-width="5.5" stroke-linecap="round"/>
+        <circle cx="60" cy="38" r="12.5" fill="none" stroke="#ffffff" stroke-width="4"/>
+        <circle cx="60" cy="38" r="5" fill="#f2b544"/>
+      </g>
+    </svg>
+  </div>
+  <h1>लक्ष्य कोचिंग सेंटर</h1>
+  <p class="sub">नामांकन फ़ॉर्म</p>
+  <span class="till hide" id="till"></span>
+</header>
+<main>
+  <div class="card" id="loading"><p class="note" style="text-align:center;margin:0">कृपया रुकिए…</p></div>
+
+  <div class="card hide" id="closed">
+    <h2 style="margin:0 0 6px;color:var(--bad)">फ़ॉर्म बंद हो चुका है</h2>
+    <p class="note" style="margin:0">अब यह फ़ॉर्म नहीं भरा जा सकता। कुछ पूछना हो तो कोचिंग में संपर्क करें।</p>
+  </div>
+
+  <form class="card hide" id="form" novalidate autocomplete="off">
+    <label for="wa">WhatsApp नंबर</label>
+    <input id="wa" type="tel" inputmode="numeric" maxlength="10" placeholder="10 अंक का नंबर">
+    <div class="hint" id="waHint"></div>
+    <div id="kids"></div>
+    <button type="button" class="add" id="addKid">+ एक और बच्चा (भाई/बहन)</button>
+    <div class="err hide" id="err"></div>
+    <button type="submit" class="go" id="go">फ़ॉर्म जमा करें</button>
+  </form>
+
+  <div class="card done hide" id="done">
+    <div style="text-align:center;font-size:40px">✅</div>
+    <h2>फ़ॉर्म जमा हो गया</h2>
+    <p class="note" style="text-align:center;margin:4px 0 0">नीचे की <b>ID और पासवर्ड</b> का स्क्रीनशॉट ले लें या कहीं लिख लें। ऐप में लॉगिन के समय यही काम आएगा।</p>
+    <div id="cards"></div>
+    <a class="wa" id="waSave" target="_blank" rel="noopener">अपने WhatsApp पर सेव करें</a>
+    <p class="note" style="font-size:13px;color:var(--muted);text-align:center;margin:12px 0 0">स्क्रीनशॉट: पावर बटन और आवाज़ कम वाला बटन एक साथ दबाएँ।</p>
+  </div>
+</main>
+
+<template id="kidTpl">
+  <div class="kid">
+    <h3><span class="t">बच्चा 1</span><button type="button" class="x hide">हटाएँ</button></h3>
+    <div class="photo"><div class="pic">📷</div><span>फ़ोटो लें या चुनें</span></div>
+    <input type="file" accept="image/*" class="file hide">
+    <div class="hint pHint"></div>
+    <label>बच्चे का नाम</label><input class="name" maxlength="40" placeholder="जैसे: अमन कुमार">
+    <label>पिता का नाम</label><input class="father" maxlength="40" placeholder="जैसे: रमेश प्रसाद">
+    <div class="row">
+      <div><label>कक्षा</label><select class="cls"><option value="">चुनें</option></select></div>
+      <div><label>रोल नंबर</label><input class="roll" type="tel" inputmode="numeric" maxlength="3" placeholder="जैसे: 24"></div>
+    </div>
+    <div class="hint idHint"></div>
+    <div class="row">
+      <div><label>मासिक फ़ीस (₹)</label><input class="fee" type="tel" inputmode="numeric" maxlength="5" placeholder="जैसे: 800"></div>
+      <div><label>फ़ीस कब तक जमा है</label><select class="till"></select></div>
+    </div>
+    <label>कुछ बाकी है? (₹, न हो तो खाली छोड़ें)</label><input class="dues" type="tel" inputmode="numeric" maxlength="6" placeholder="0">
+    <label>पासवर्ड बनाएँ (कम से कम 6 अक्षर)</label>
+    <div class="pw"><input class="pass" type="password" maxlength="30" placeholder="याद रहने वाला पासवर्ड"><button type="button" class="eye">दिखाएँ</button></div>
+    <div class="hint kHint"></div>
+  </div>
+</template>
+
+<script>
+(function () {
+  'use strict';
+  // Firebase par apna raasta; doosre domain (jaise gvcc.online) par poora pata
+  var H = location.hostname;
+  var API = (/\.web\.app$|\.firebaseapp\.com$/.test(H) ? '' : 'https://lcc-73062.web.app') + '/api/admission/';
+  var DONE_KEY = 'lcc_admission_done_v1';
+  var MONTHS = ['जनवरी','फरवरी','मार्च','अप्रैल','मई','जून','जुलाई','अगस्त','सितंबर','अक्टूबर','नवंबर','दिसंबर'];
+  var CODES = {'Class 5':'05','Class 6':'06','Class 7':'07','Class 8':'08','Class 9':'09','Class 10':'10','Class 11 Science':'11S','Class 11 Arts':'11A','Class 11 Commerce':'11C','Class 12 Science':'12S','Class 12 Arts':'12A','Class 12 Commerce':'12C'};
+  var HI = {'Class 5':'कक्षा 5','Class 6':'कक्षा 6','Class 7':'कक्षा 7','Class 8':'कक्षा 8','Class 9':'कक्षा 9','Class 10':'कक्षा 10','Class 11 Science':'11 साइंस','Class 11 Arts':'11 आर्ट्स','Class 11 Commerce':'11 कॉमर्स','Class 12 Science':'12 साइंस','Class 12 Arts':'12 आर्ट्स','Class 12 Commerce':'12 कॉमर्स'};
+  var $ = function (id) { return document.getElementById(id); };
+  var kids = [];
+  var classes = Object.keys(CODES);
+
+  function show(id) { ['loading','closed','form','done'].forEach(function (x) { $(x).classList.toggle('hide', x !== id); }); }
+
+  function post(path, body) {
+    return fetch(API + path, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+      .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { j._status = r.status; return j; }); });
+  }
+
+  function idOf(cls, roll) {
+    var c = CODES[cls]; var r = parseInt(roll, 10);
+    if (!c || !(r >= 1 && r <= 999)) return '';
+    return c + (r < 10 ? '0' + r : String(r));
+  }
+
+  function monthOptions(sel) {
+    var now = new Date(); var y = now.getFullYear(); var m = now.getMonth();
+    var o = document.createElement('option'); o.value = ''; o.textContent = 'चुनें'; sel.appendChild(o);
+    var n = document.createElement('option'); n.value = 'none'; n.textContent = 'कोई नहीं (नया एडमिशन)'; sel.appendChild(n);
+    for (var i = 0; i < 12; i++) {
+      var yy = y, mm = m - i; while (mm < 0) { mm += 12; yy--; }
+      var op = document.createElement('option');
+      op.value = yy + '-' + (mm + 1 < 10 ? '0' : '') + (mm + 1);
+      op.textContent = MONTHS[mm] + ' ' + yy;
+      sel.appendChild(op);
+    }
+  }
+
+  function shrink(file) {
+    return new Promise(function (ok, bad) {
+      var img = new Image(); var url = URL.createObjectURL(file);
+      img.onload = function () {
+        var s = Math.min(img.naturalWidth, img.naturalHeight);
+        var sx = (img.naturalWidth - s) / 2, sy = (img.naturalHeight - s) / 2;
+        var N = Math.min(480, s);
+        var c = document.createElement('canvas'); c.width = N; c.height = N;
+        c.getContext('2d').drawImage(img, sx, sy, s, s, 0, 0, N, N);
+        URL.revokeObjectURL(url);
+        var q = 0.82, d = c.toDataURL('image/jpeg', q);
+        while (d.length > 380000 && q > 0.45) { q -= 0.1; d = c.toDataURL('image/jpeg', q); }
+        ok(d);
+      };
+      img.onerror = function () { URL.revokeObjectURL(url); bad(); };
+      img.src = url;
+    });
+  }
+
+  function renumber() {
+    kids.forEach(function (k, i) {
+      k.el.querySelector('.t').textContent = 'बच्चा ' + (i + 1);
+      k.el.querySelector('.x').classList.toggle('hide', kids.length === 1);
+    });
+    $('addKid').classList.toggle('hide', kids.length >= 4);
+  }
+
+  function addKid() {
+    var el = $('kidTpl').content.firstElementChild.cloneNode(true);
+    var k = { el: el, photo: '', checkT: 0, idOk: false };
+    var cls = el.querySelector('.cls');
+    classes.forEach(function (c) { var o = document.createElement('option'); o.value = c; o.textContent = HI[c] || c; cls.appendChild(o); });
+    monthOptions(el.querySelector('.till'));
+    var file = el.querySelector('.file'); var pic = el.querySelector('.pic');
+    el.querySelector('.photo').addEventListener('click', function () { file.click(); });
+    file.addEventListener('change', function () {
+      var f = file.files && file.files[0]; if (!f) return;
+      var h = el.querySelector('.pHint'); h.className = 'hint pHint'; h.textContent = 'फ़ोटो तैयार हो रही है…';
+      shrink(f).then(function (d) {
+        k.photo = d; pic.style.backgroundImage = 'url(' + d + ')'; pic.textContent = ''; pic.classList.add('has');
+        h.className = 'hint pHint ok'; h.textContent = '✓ फ़ोटो लग गई';
+      }).catch(function () { h.className = 'hint pHint bad'; h.textContent = 'यह फ़ोटो नहीं खुली, दूसरी चुनें।'; });
+    });
+    var roll = el.querySelector('.roll');
+    function check() {
+      var hint = el.querySelector('.idHint'); var id = idOf(cls.value, roll.value);
+      k.idOk = false;
+      if (!cls.value || !roll.value) { hint.textContent = ''; return; }
+      if (!id) { hint.className = 'hint idHint bad'; hint.textContent = 'रोल नंबर सही भरें।'; return; }
+      var dup = kids.some(function (o) { return o !== k && idOf(o.el.querySelector('.cls').value, o.el.querySelector('.roll').value) === id; });
+      if (dup) { hint.className = 'hint idHint bad'; hint.textContent = 'दो बच्चों का एक ही रोल नहीं हो सकता।'; return; }
+      hint.className = 'hint idHint'; hint.textContent = 'जाँच हो रही है…';
+      clearTimeout(k.checkT);
+      k.checkT = setTimeout(function () {
+        post('check', { cls: cls.value, roll: parseInt(roll.value, 10) }).then(function (r) {
+          if (idOf(cls.value, roll.value) !== id) return;
+          if (r.ok) { k.idOk = true; hint.className = 'hint idHint ok'; hint.textContent = '✓ आपकी ID: ' + r.id; }
+          else { hint.className = 'hint idHint bad'; hint.textContent = r.error || 'यह रोल नंबर पहले से भरा है।'; }
+        }).catch(function () { hint.className = 'hint idHint'; hint.textContent = 'ID: ' + id; k.idOk = true; });
+      }, 450);
+    }
+    cls.addEventListener('change', check);
+    roll.addEventListener('input', function () { roll.value = roll.value.replace(/\D/g, ''); check(); });
+    ['fee', 'dues'].forEach(function (c) { var i = el.querySelector('.' + c); i.addEventListener('input', function () { i.value = i.value.replace(/\D/g, ''); }); });
+    var pass = el.querySelector('.pass'); var eye = el.querySelector('.eye');
+    eye.addEventListener('click', function () { var s = pass.type === 'password'; pass.type = s ? 'text' : 'password'; eye.textContent = s ? 'छिपाएँ' : 'दिखाएँ'; });
+    el.querySelector('.x').addEventListener('click', function () {
+      kids = kids.filter(function (o) { return o !== k; }); el.remove(); renumber();
+    });
+    kids.push(k); $('kids').appendChild(el); renumber();
+  }
+
+  function err(msg) { var e = $('err'); e.textContent = msg; e.classList.remove('hide'); e.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+
+  function collect() {
+    var wa = $('wa').value.replace(/\D/g, '');
+    if (!/^[6-9]\d{9}$/.test(wa)) { $('waHint').className = 'hint bad'; $('waHint').textContent = 'सही 10 अंक का WhatsApp नंबर भरें।'; $('wa').focus(); return null; }
+    $('waHint').textContent = '';
+    var out = [];
+    for (var i = 0; i < kids.length; i++) {
+      var el = kids[i].el; var n = i + 1;
+      var v = function (c) { return el.querySelector('.' + c).value.trim(); };
+      var bad = function (m) { var h = el.querySelector('.kHint'); h.className = 'hint kHint bad'; h.textContent = m; el.scrollIntoView({ behavior: 'smooth', block: 'start' }); return null; };
+      el.querySelector('.kHint').textContent = '';
+      if (!kids[i].photo) return bad('बच्चा ' + n + ': फ़ोटो लगाएँ।');
+      if (v('name').length < 2) return bad('बच्चा ' + n + ': नाम भरें।');
+      if (v('father').length < 2) return bad('बच्चा ' + n + ': पिता का नाम भरें।');
+      if (!v('cls')) return bad('बच्चा ' + n + ': कक्षा चुनें।');
+      if (!idOf(v('cls'), v('roll'))) return bad('बच्चा ' + n + ': रोल नंबर भरें।');
+      if (v('fee') === '') return bad('बच्चा ' + n + ': मासिक फ़ीस भरें।');
+      if (!v('till')) return bad('बच्चा ' + n + ': फ़ीस कब तक जमा है, चुनें।');
+      if (v('pass').length < 6) return bad('बच्चा ' + n + ': पासवर्ड कम से कम 6 अक्षर का बनाएँ।');
+      out.push({ name: v('name'), father: v('father'), cls: v('cls'), roll: parseInt(v('roll'), 10), fee: parseInt(v('fee'), 10),
+        dues: parseInt(v('dues') || '0', 10), paidTill: v('till') === 'none' ? '' : v('till'), password: v('pass'), photo: kids[i].photo });
+    }
+    return { whatsapp: wa, kids: out };
+  }
+
+  function showDone(saved) {
+    var box = $('cards'); box.textContent = '';
+    var lines = ['लक्ष्य कोचिंग सेंटर - ऐप लॉगिन'];
+    saved.kids.forEach(function (k) {
+      var c = document.createElement('div'); c.className = 'idcard';
+      var p = document.createElement('div'); p.className = 'pic has';
+      if (k.photo) { p.style.backgroundImage = 'url(' + k.photo + ')'; p.textContent = ''; } else { p.textContent = '👤'; }
+      var t = document.createElement('div');
+      var nm = document.createElement('b'); nm.textContent = k.name + ' · ' + (HI[k.cls] || k.cls);
+      var a = document.createElement('div'); a.innerHTML = 'ID: <span class="big"></span>';
+      a.querySelector('.big').textContent = k.id;
+      var b = document.createElement('div'); b.innerHTML = 'पासवर्ड: <span class="big"></span>';
+      b.querySelector('.big').textContent = k.password;
+      t.appendChild(nm); t.appendChild(a); t.appendChild(b); c.appendChild(p); c.appendChild(t); box.appendChild(c);
+      lines.push(k.name + ' (' + (HI[k.cls] || k.cls) + ')  ID: ' + k.id + '  पासवर्ड: ' + k.password);
+    });
+    $('waSave').href = 'https://wa.me/91' + saved.whatsapp + '?text=' + encodeURIComponent(lines.join('\n'));
+    show('done');
+    window.scrollTo(0, 0);
+  }
+
+  $('form').addEventListener('submit', function (e) {
+    e.preventDefault(); $('err').classList.add('hide');
+    var data = collect(); if (!data) return;
+    var go = $('go'); go.disabled = true; go.innerHTML = '<span class="spin"></span>जमा हो रहा है…';
+    post('submit', data).then(function (r) {
+      if (!r.ok) { err(r.error || 'कुछ गड़बड़ हुई। फिर कोशिश करें।'); return; }
+      var saved = { whatsapp: data.whatsapp, kids: r.kids.map(function (k, i) {
+        return { id: k.id, name: k.name, cls: k.cls, password: data.kids[i].password, photo: '' };
+      }) };
+      try { localStorage.setItem(DONE_KEY, JSON.stringify(saved)); } catch (x) {}
+      saved.kids.forEach(function (k, i) { k.photo = data.kids[i].photo; });
+      showDone(saved);
+    }).catch(function () { err('इंटरनेट नहीं है या धीमा है। फिर से "फ़ॉर्म जमा करें" दबाएँ।'); })
+      .then(function () { go.disabled = false; go.textContent = 'फ़ॉर्म जमा करें'; });
+  });
+
+  $('addKid').addEventListener('click', function () { addKid(); kids[kids.length - 1].el.scrollIntoView({ behavior: 'smooth', block: 'start' }); });
+  $('wa').addEventListener('input', function () { this.value = this.value.replace(/\D/g, ''); });
+
+  var done = null;
+  try { done = JSON.parse(localStorage.getItem(DONE_KEY) || 'null'); } catch (x) {}
+  if (done && done.kids && done.kids.length) { showDone(done); return; }
+
+  fetch(API + 'status').then(function (r) { return r.json(); }).then(function (s) {
+    if (s.classes && s.classes.length) classes = s.classes.filter(function (c) { return CODES[c]; });
+    if (!s.open) { show('closed'); return; }
+    var u = new Date(s.until);
+    var t = $('till'); t.textContent = u.getDate() + ' ' + MONTHS[u.getMonth()] + ' तक खुला है'; t.classList.remove('hide');
+    addKid(); show('form');
+  }).catch(function () {
+    $('loading').innerHTML = '<p class="note" style="text-align:center;margin:0;color:#b42318">इंटरनेट नहीं है। इंटरनेट चालू करके पेज दोबारा खोलें।</p>';
+  });
+})();
+</script>
+</body>
+</html>
