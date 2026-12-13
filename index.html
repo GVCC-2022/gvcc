@@ -54,7 +54,7 @@
   .spin { display:inline-block; width:16px; height:16px; border:2.5px solid rgba(255,255,255,.5); border-top-color:#fff; border-radius:50%; animation:sp .8s linear infinite; vertical-align:-2px; margin-right:8px; }
   @keyframes sp { to { transform:rotate(360deg); } }
   .pbtns { display:flex; gap:8px; flex:1; flex-wrap:wrap; }
-  .pbtn { flex:1; min-width:120px; border:1.5px solid var(--line); background:#f6f8fb; color:var(--navy2); border-radius:12px; padding:10px 8px; font-size:14.5px; font-weight:700; cursor:pointer; }
+  .pbtn { flex:1; min-width:110px; border:1.5px solid var(--line); background:#f6f8fb; color:var(--navy2); border-radius:12px; padding:10px 8px; font-size:14.5px; font-weight:700; cursor:pointer; }
   .crop { position:fixed; inset:0; background:#0b1522; z-index:50; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:16px; color:#fff; animation:in .25s ease both; }
   .crop h4 { margin:0 0 4px; font-size:18px; }
   .crop p { margin:0 0 14px; font-size:13px; color:#b8c7d9; text-align:center; }
@@ -91,19 +91,28 @@
 </head>
 <body>
 <script>
-  // Phone par "Desktop site" chalu ho tabhi (normal mobile par kuch nahi badalta):
-  // browser khud ko computer batata hai, par screen phone ki hai -> page ko phone jitna kar do.
+  // Page har phone par ek jaisa dikhe ("fix"):
+  // 1) Phone par "Desktop site" chalu ho -> page ko phone jitna kar do.
+  // 2) Phone mein bada font / zoom laga ho (screen 360 se patli ho jaye) -> page ko 360 wale phone jaisa chhota kar do.
   (function () {
+    var d = document.documentElement;
     var ua = navigator.userAgent || '';
     var phoneUa = /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
     var coarse = window.matchMedia && window.matchMedia('(pointer: coarse)').matches;
-    var z = 1;
-    if (!phoneUa && coarse && screen.width > 0 && screen.width < 640 && window.innerWidth > 640) {
-      z = window.innerWidth / screen.width;
-      document.documentElement.classList.add('phone');
-      document.documentElement.style.zoom = z.toFixed(3);
+    var BASE = 360;
+    function fit() {
+      var w = window.innerWidth, z = 1, phone = false;
+      if (!phoneUa && coarse && screen.width > 0 && screen.width < 640 && w > 640) {
+        z = w / Math.max(screen.width, BASE); phone = true;
+      } else if (w > 0 && w < BASE - 4) {
+        z = w / BASE; phone = true;
+      }
+      d.classList.toggle('phone', phone);
+      d.style.zoom = z === 1 ? '' : z.toFixed(4);
+      window.__Z = z;
     }
-    window.__Z = z;
+    fit();
+    var t; window.addEventListener('resize', function () { clearTimeout(t); t = setTimeout(fit, 150); });
   })();
 </script>
 <div class="app">
@@ -327,7 +336,7 @@
         var dist = Math.hypot(list[0].x - list[1].x, list[0].y - list[1].y);
         if (C.last) C.s *= dist / C.last;
         C.last = dist;
-      } else { C.x += dx; C.y += dy; p.x = e.clientX; p.y = e.clientY; }
+      } else { var k = window.__Z || 1; C.x += dx / k; C.y += dy / k; p.x = e.clientX; p.y = e.clientY; }
       fit(); drawCrop();
     });
     function up(e) { delete C.ptrs[e.pointerId]; C.last = null; }
